@@ -49,6 +49,7 @@
         package = self'.packages.zsh;
         env = {
           EDITOR = "nvim";
+          HERDR_CONFIG_PATH = "${self'.packages.herdr-config}";
           NIX_EXTRA_PATHS = lib.makeBinPath runtimeInputs;
         };
       })
