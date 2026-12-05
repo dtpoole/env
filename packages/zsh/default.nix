@@ -155,6 +155,21 @@
         # Force re-eval so user/host zstyle colors apply.
         PROMPT=''${PROMPT/$'\x24{prompt_pure_state[username]}'/$'\x24{(e)prompt_pure_state[username]}'}
         PROMPT="%B''${PROMPT}%b"
+        # Pure prints a blank line before every prompt. Skip it for the first
+        # prompt and right after clear, so the prompt starts at the top.
+        functions[_pure_preprompt_render_orig]=$functions[prompt_pure_preprompt_render]
+        typeset -g _pure_skip_newline=1
+        prompt_pure_preprompt_render() {
+          if [[ $1 == precmd && $_pure_skip_newline == 1 ]]; then
+            _pure_skip_newline=0
+            _pure_preprompt_render_orig "$@" >/dev/null
+          else
+            _pure_preprompt_render_orig "$@"
+          fi
+        }
+        _pure_skip_newline_preexec() { [[ $1 == (clear|cls) ]] && _pure_skip_newline=1 }
+        autoload -Uz add-zsh-hook
+        add-zsh-hook preexec _pure_skip_newline_preexec
         source ${direnvInit}
 
         alias cls=clear
