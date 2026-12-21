@@ -6,6 +6,12 @@
   flake.modules.neovim.main = {pkgs, ...}: {
     settings.config_directory = ./.;
 
+    # telescope shells out to these (live_grep needs rg; find_files prefers rg/fd).
+    runtimePkgs = [
+      pkgs.ripgrep
+      pkgs.fd
+    ];
+
     hosts = {
       ruby.nvim-host.enable = false;
       node.nvim-host.enable = false;
