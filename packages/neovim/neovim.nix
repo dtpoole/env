@@ -30,6 +30,9 @@
           pkgs.vimPlugins.lz-n
           pkgs.vimPlugins.plenary-nvim
           pkgs.vimPlugins.nvim-web-devicons
+          # Native fzf sorter for telescope; no lz.n spec, loaded via
+          # load_extension in telescope.lua, so it can sit in start.
+          pkgs.vimPlugins.telescope-fzf-native-nvim
           {
             data = pkgs.vimPlugins.nvim-treesitter.withPlugins (p:
               with p; [

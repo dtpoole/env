@@ -26,6 +26,7 @@ return {
         },
       },
     }
+    require('telescope').load_extension('fzf')
     vim.keymap.set('n', '<leader>b', builtin.buffers,       { desc = 'Buffers' })
     vim.keymap.set('n', '<leader>f', builtin.find_files,    { desc = 'Find files' })
     vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = 'Git branches' })
