@@ -34,7 +34,9 @@ map('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, 
 
 -- Format (LSP or fallback)
 map('n', '_=', function()
-  if next(vim.lsp.get_clients()) then
+  -- Only clients on this buffer that can format; otherwise e.g. pyright, or
+  -- nixd attached to another buffer, would swallow the fallback.
+  if next(vim.lsp.get_clients({ bufnr = 0, method = 'textDocument/formatting' })) then
     vim.lsp.buf.format({ async = false })
   else
     vim.cmd('normal! gg=G``')
