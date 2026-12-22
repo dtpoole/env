@@ -1,6 +1,11 @@
 {
   perSystem = {pkgs, ...}: let
+    # GIT_CONFIG_SYSTEM replaces /etc/gitconfig rather than adding to it, so pull
+    # it back in (e.g. NixOS programs.git.config). A missing include is skipped.
+    # It comes first so the identity below wins over any [user] in it.
     gitConfig = pkgs.writeText "gitconfig" ''
+      [include]
+        path = /etc/gitconfig
       [user]
         name = David Poole
         email = dtpoole@users.noreply.github.com
