@@ -68,6 +68,9 @@
             compinit -C -d "$ZSH_COMPDUMP"
           else
             compinit -u -d "$ZSH_COMPDUMP"
+            # compinit only rewrites the dump when the completion file count
+            # changes; bump mtime so the -C fast path is used for the next 24h.
+            touch "$ZSH_COMPDUMP"
           fi
         }
 
