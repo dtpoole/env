@@ -6,6 +6,8 @@
       set -g prefix C-a
       unbind C-b
 
+      set -as terminal-features ',xterm-256color:RGB'
+
       bind a send-prefix
       bind-key C-a last-window
       bind-key S command-prompt -p ssh: "new-window -n %1 'ssh %1'"
