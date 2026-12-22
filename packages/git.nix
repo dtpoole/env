@@ -16,7 +16,7 @@
     packages.git = pkgs.symlinkJoin {
       name = "git";
       paths = [pkgs.git];
-      buildInputs = [pkgs.makeWrapper];
+      nativeBuildInputs = [pkgs.makeWrapper];
       postBuild = ''
         wrapProgram $out/bin/git \
           --set-default GIT_CONFIG_SYSTEM ${gitConfig}
