@@ -30,7 +30,7 @@
               settings = {
                 nixd = {
                   nixpkgs = {
-                    expr = "import <nixpkgs> { }",
+                    expr = "import ${pkgs.path} { }",
                   },
                   formatting = {
                     command = { "alejandra" },
