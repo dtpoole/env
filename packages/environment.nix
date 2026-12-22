@@ -28,6 +28,7 @@
       self'.packages.fzf
       self'.packages.git
       self'.packages.neovim
+      self'.packages.tealdeer
       self'.packages.tmux
     ];
   in {

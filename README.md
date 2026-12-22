@@ -23,7 +23,7 @@ nix run github:dtpoole/env#environment
 | `zsh` | Wrapped zsh: pure prompt, completions, history, direnv/zoxide/fzf integration |
 | `neovim` | Neovim with lua + nix language servers |
 | `neovimFull` | Neovim with all configured language servers |
-| `bat` `btop` `fzf` `git` `tmux` | Individually wrapped, Nord-themed |
+| `bat` `btop` `fzf` `git` `tealdeer` `tmux` | Individually wrapped, Nord-themed |
 
 Nothing here reads `$HOME` state at build time, so it behaves identically on
 NixOS, nix-darwin, or a bare `nix profile install`.
