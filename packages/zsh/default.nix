@@ -37,6 +37,9 @@
         if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
           . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
         fi
+        # nix-daemon.sh prepends ~/.nix-profile/bin and the default profile to
+        # PATH; put the pinned tools back in front (typeset -U in .zshenv dedupes).
+        [[ -n "$NIX_EXTRA_PATHS" ]] && path=(''${(s.:.)NIX_EXTRA_PATHS} $path)
 
         [[ -d /run/current-system/sw ]] && NIX_PROFILES="/run/current-system/sw ''${NIX_PROFILES}"
         for profile in ''${(z)NIX_PROFILES}; do
