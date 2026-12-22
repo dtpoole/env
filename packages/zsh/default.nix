@@ -54,8 +54,6 @@
 
         fpath+=(${pkgs.pure-prompt}/share/zsh/site-functions)
 
-        HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
-
         export LS_COLORS="$(<${lsColors})"
 
         ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump"
@@ -101,13 +99,11 @@
 
         setopt EXTENDED_HISTORY HIST_IGNORE_ALL_DUPS
         setopt HIST_FCNTL_LOCK HIST_IGNORE_SPACE SHARE_HISTORY
-        unsetopt APPEND_HISTORY HIST_FIND_NO_DUPS HIST_SAVE_NO_DUPS
 
         export FZF_DEFAULT_OPTS="--layout=reverse --height=20 --border --color fg:#D8DEE9,bg:#2E3440,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B"
 
         if [[ $options[zle] = on ]]; then
           source ${fzfInit}
-          _zsh_autosuggest_bind_widgets
         fi
 
         bindkey -e
