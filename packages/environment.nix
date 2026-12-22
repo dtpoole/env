@@ -12,18 +12,11 @@
       pkgs.file
       pkgs.unzip
       pkgs.zip
-      pkgs.p7zip
-      pkgs.wget
-      pkgs.killall
-      pkgs.htop
       pkgs.fd
-      pkgs.dua
       pkgs.dust
       pkgs.ripgrep
       pkgs.lazygit
       pkgs.just
-      pkgs.parallel
-      pkgs.tldr
       pkgs.zoxide
 
       # completions
